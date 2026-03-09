@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WordWise - Advanced Dictionary</title>
+    <link rel="stylesheet" href="enhanced-style.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="animated-bg">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+    </div>
+
+    <div class="container">
+        <!-- Enhanced Header -->
+        <header>
+            <div class="logo">
+                <div class="logo-icon">📖</div>
+                <h1>WordWise</h1>
+            </div>
+            <p class="tagline">Explore the beauty of language</p>
+            
+            <!-- Theme Toggle -->
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                <span class="theme-icon">🌙</span>
+            </button>
+        </header>
+
+        <!-- Advanced Search Section -->
+        <div class="search-section">
+            <div class="search-box">
+                <div class="search-icon">🔍</div>
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    placeholder="Search any word..." 
+                    autocomplete="off"
+                    autofocus
+                >
+                <button id="clearBtn" class="clear-btn hidden">×</button>
+                <button id="searchBtn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                    Search
+                </button>
+                <button id="voiceBtn" class="voice-btn" aria-label="Voice search">
+                    🎤
+                </button>
+            </div>
+            
+            <!-- Auto-suggestions with better styling -->
+            <div id="suggestions" class="suggestions-enhanced hidden"></div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions hidden" id="quickActions">
+            <button class="action-btn" onclick="showWordOfDay()">
+                <span class="action-icon">⭐</span>
+                Word of the Day
+            </button>
+            <button class="action-btn" onclick="showSavedWords()">
+                <span class="action-icon">💾</span>
+                Saved Words
+            </button>
+            <button class="action-btn" onclick="showHistory()">
+                <span class="action-icon">📚</span>
+                History
+            </button>
+        </div>
+
+        <!-- Loading with better animation -->
+        <div id="loading" class="loading-enhanced hidden">
+            <div class="book-loader">
+                <div class="page"></div>
+                <div class="page"></div>
+                <div class="page"></div>
+            </div>
+            <p>Searching dictionary...</p>
+        </div>
+
+        <!-- Enhanced Error -->
+        <div id="error" class="error-enhanced hidden">
+            <div class="error-animation">
+                <div class="error-icon">📚</div>
+                <div class="error-circle"></div>
+            </div>
+            <h3>Word Not Found</h3>
+            <p id="errorMessage">We couldn't find this word in our dictionary.</p>
+            <div class="error-suggestions" id="didYouMean"></div>
+            <button onclick="clearSearch()" class="btn-primary">Try Another Word</button>
+        </div>
+
+        <!-- Enhanced Results -->
+        <div id="results" class="results-enhanced hidden">
+            
+            <!-- Word Header with Actions -->
+            <div class="word-header-enhanced">
+                <div class="word-main">
+                    <h2 id="word" class="word-title-enhanced"></h2>
+                    <div class="word-meta">
+                        <p id="phonetic" class="phonetic-enhanced"></p>
+                        <button id="audioBtn" class="audio-btn-enhanced hidden">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                                <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Word Actions -->
+                <div class="word-actions">
+                    <button class="action-btn-small" onclick="saveWord()" id="saveBtn" title="Save word">
+                        <span>🔖</span>
+                    </button>
+                    <button class="action-btn-small" onclick="shareWord()" title="Share">
+                        <span>📤</span>
+                    </button>
+                    <button class="action-btn-small" onclick="copyWord()" title="Copy">
+                        <span>📋</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Word Statistics -->
+            <div class="word-stats" id="wordStats">
+                <div class="stat-pill">
+                    <span class="stat-icon">📊</span>
+                    <span class="stat-label" id="wordFrequency">Common</span>
+                </div>
+                <div class="stat-pill">
+                    <span class="stat-icon">📝</span>
+                    <span class="stat-label" id="wordLength">-- letters</span>
+                </div>
+            </div>
+
+            <!-- Tab Navigation for Meanings -->
+            <div class="tabs-container">
+                <div class="tabs">
+                    <button class="tab active" data-tab="meanings" onclick="switchTab('meanings')">
+                        Definitions
+                    </button>
+                    <button class="tab" data-tab="related" onclick="switchTab('related')">
+                        Related Words
+                    </button>
+                    <button class="tab" data-tab="origin" onclick="switchTab('origin')">
+                        Etymology
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tab Content -->
+            <div class="tab-content">
+                
+                <!-- Meanings Tab -->
+                <div class="tab-pane active" id="meaningsPane">
+                    <div id="meanings" class="meanings-enhanced"></div>
+                </div>
+
+                <!-- Related Words Tab -->
+                <div class="tab-pane" id="relatedPane">
+                    <div id="relatedWords" class="related-words-enhanced">
+                        <div id="synonymsSection" class="word-group hidden">
+                            <h3>🔄 Synonyms</h3>
+                            <div id="synonymsList" class="word-chips-enhanced"></div>
+                        </div>
+                        <div id="antonymsSection" class="word-group hidden">
+                            <h3>⚡ Antonyms</h3>
+                            <div id="antonymsList" class="word-chips-enhanced"></div>
+                        </div>
+                        <div class="empty-state-tab hidden" id="relatedEmpty">
+                            <p>No related words available</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Origin Tab -->
+                <div class="tab-pane" id="originPane">
+                    <div id="origin" class="origin-enhanced">
+                        <div class="origin-icon">📜</div>
+                        <h3>Word Origin</h3>
+                        <p id="originText"></p>
+                        <div class="empty-state-tab hidden" id="originEmpty">
+                            <p>No etymology information available</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Source Link -->
+            <div class="source-enhanced">
+                <p>Source: <a id="sourceLink" href="#" target="_blank">Free Dictionary API</a></p>
+            </div>
+
+        </div>
+
+        <!-- Recent Searches with better design -->
+        <div id="recentSearches" class="recent-searches-enhanced hidden">
+            <div class="section-header">
+                <h3>📚 Recent Searches</h3>
+                <button class="clear-all-btn" onclick="clearAllHistory()">Clear All</button>
+            </div>
+            <div id="recentList" class="recent-list-enhanced"></div>
+        </div>
+
+        <!-- Saved Words Section -->
+        <div id="savedWords" class="saved-words-section hidden">
+            <div class="section-header">
+                <h3>🔖 Saved Words</h3>
+                <button class="clear-all-btn" onclick="closeSavedWords()">Close</button>
+            </div>
+            <div id="savedList" class="saved-list"></div>
+        </div>
+
+        <!-- Sample Words with categories -->
+        <div class="sample-words-enhanced">
+            <h3>💡 Explore Interesting Words</h3>
+            <div class="word-categories">
+                <div class="category">
+                    <h4>Beautiful Words</h4>
+                    <div class="category-chips">
+                        <button class="word-chip-enhanced" onclick="searchWord('serendipity')">serendipity</button>
+                        <button class="word-chip-enhanced" onclick="searchWord('ephemeral')">ephemeral</button>
+                        <button class="word-chip-enhanced" onclick="searchWord('luminous')">luminous</button>
+                    </div>
+                </div>
+                <div class="category">
+                    <h4>Power Words</h4>
+                    <div class="category-chips">
+                        <button class="word-chip-enhanced" onclick="searchWord('resilience')">resilience</button>
+                        <button class="word-chip-enhanced" onclick="searchWord('tenacious')">tenacious</button>
+                        <button class="word-chip-enhanced" onclick="searchWord('audacious')">audacious</button>
+                    </div>
+                </div>
+                <div class="category">
+                    <h4>Rare Words</h4>
+                    <div class="category-chips">
+                        <button class="word-chip-enhanced" onclick="searchWord('mellifluous')">mellifluous</button>
+                        <button class="word-chip-enhanced" onclick="searchWord('eloquent')">eloquent</button>
+                        <button class="word-chip-enhanced" onclick="searchWord('paradigm')">paradigm</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer-enhanced">
+            <p>Made with ❤️ for word lovers</p>
+            <p class="footer-stats">
+                <span id="totalSearches">0 searches</span> • 
+                <span id="wordsSaved">0 saved</span>
+            </p>
+        </footer>
+
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="enhanced-app.js"></script>
+</body>
+</html>
